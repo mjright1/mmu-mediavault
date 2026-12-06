@@ -24,12 +24,35 @@ const media: MediaItem[] = [
   { id: 5, title: 'Student Innovation Expo', category: 'Student Affairs', date: '08 Nov 2026', type: 'video', size: '2.1 GB', tone: 'purple' },
 ]
 
+const collections = [
+  { name: 'Graduation Ceremony 2026', count: 1842, type: 'Academic', date: '28 Nov 2026', tone: 'gold' },
+  { name: 'University Leadership', count: 964, type: 'Leadership', date: '24 Nov 2026', tone: 'blue' },
+  { name: 'Research & Innovation', count: 1286, type: 'Research', date: '18 Nov 2026', tone: 'green' },
+  { name: 'Community Engagement', count: 738, type: 'Community', date: '12 Nov 2026', tone: 'orange' },
+  { name: 'Student Activities', count: 2194, type: 'Student Affairs', date: '08 Nov 2026', tone: 'purple' },
+  { name: 'Conferences & Workshops', count: 1105, type: 'Academic', date: '02 Nov 2026', tone: 'blue' },
+]
+
 const navItems = [
   { label: 'Overview', icon: Home },
   { label: 'Media Library', icon: FolderOpen },
   { label: 'Collections', icon: Archive },
   { label: 'Uploads', icon: Upload },
   { label: 'Users & Roles', icon: Users },
+]
+
+const uploadJobs = [
+  { name: 'Graduation Ceremony', detail: '246 of 246 files', progress: 100, status: 'Completed', date: 'Today, 09:42' },
+  { name: 'Vice Chancellor Address', detail: '1.8 GB uploaded', progress: 100, status: 'Completed', date: 'Yesterday, 16:18' },
+  { name: 'Community Outreach 2026', detail: '38 of 52 files', progress: 73, status: 'Uploading', date: 'Today, 10:05' },
+  { name: 'Research Symposium', detail: 'Retry required', progress: 42, status: 'Interrupted', date: '02 Dec 2026' },
+]
+
+const users = [
+  { name: 'Alex Kato', initials: 'AK', role: 'PR Administrator', email: 'alex.kato@mmu.ac.ug', status: 'Active' },
+  { name: 'Sarah Nalubega', initials: 'SN', role: 'Media Contributor', email: 'sarah.n@mmu.ac.ug', status: 'Active' },
+  { name: 'David Tumusiime', initials: 'DT', role: 'Department User', email: 'david.t@mmu.ac.ug', status: 'Active' },
+  { name: 'Grace Amanya', initials: 'GA', role: 'Viewer', email: 'grace.a@mmu.ac.ug', status: 'Inactive' },
 ]
 
 function App() {
@@ -142,7 +165,7 @@ function App() {
                 </section>
               </div>
             </>
-          ) : (
+          ) : active === 'Media Library' ? (
             <section className="library-section">
               <div className="library-toolbar">
                 <div className="library-search"><Search size={17}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search in library" /></div>
@@ -154,6 +177,40 @@ function App() {
               ) : (
                 <div className="table"><div className="table-head"><span>Name</span><span>Category</span><span>Date</span><span>Size</span><span /></div>{filtered.map((item) => <div className="table-row" key={item.id}><span><i className={item.tone}/>{item.title}</span><span>{item.category}</span><span>{item.date}</span><span>{item.size}</span><button><MoreHorizontal size={16}/></button></div>)}</div>
               )}
+            </section>
+          ) : active === 'Collections' ? (
+            <section className="prototype-page">
+              <div className="collection-tools"><div className="library-search"><Search size={17}/><input placeholder="Search collections" /></div><button className="secondary-btn"><Plus size={16}/> New collection</button></div>
+              <div className="collection-grid">
+                {collections.map((collection) => <article className="collection-card" key={collection.name}><div className={`collection-cover ${collection.tone}`}><div className="collection-stack"><i/><i/><i/></div><span>{collection.type}</span></div><div className="collection-info"><h3>{collection.name}</h3><p>{collection.count.toLocaleString()} media items</p><div><span>Updated {collection.date}</span><button><MoreHorizontal size={16}/></button></div></div></article>)}
+              </div>
+            </section>
+          ) : active === 'Uploads' ? (
+            <section className="prototype-page">
+              <div className="upload-summary"><article><span>Uploading now</span><strong>1</strong><small>38 files remaining</small></article><article><span>Completed today</span><strong>246</strong><small>Across 3 collections</small></article><article><span>Storage received</span><strong>4.8 GB</strong><small>+12% from yesterday</small></article></div>
+              <div className="panel job-panel"><div className="panel-head"><div><h2>Upload activity</h2><p>Recent transfer queue</p></div><button className="secondary-btn" onClick={() => setUploadOpen(true)}><Upload size={15}/> Add files</button></div>
+                <div className="job-list">{uploadJobs.map((job) => <div className="job-row" key={job.name}><div className="job-icon"><FileText size={17}/></div><div className="job-main"><div><strong>{job.name}</strong><span className={`status ${job.status.toLowerCase()}`}>{job.status}</span></div><p>{job.detail} · {job.date}</p><div className="job-progress"><i style={{width: `${job.progress}%`}} /></div></div><button><MoreHorizontal size={16}/></button></div>)}</div>
+              </div>
+            </section>
+          ) : active === 'Users & Roles' ? (
+            <section className="prototype-page">
+              <div className="page-tools"><div className="library-search"><Search size={17}/><input placeholder="Search users" /></div><button className="primary-btn"><Plus size={16}/> Add user</button></div>
+              <div className="panel users-panel"><div className="user-table-head"><span>User</span><span>Email</span><span>Role</span><span>Status</span><span /></div>{users.map((user) => <div className="user-row" key={user.email}><span><i className="avatar-small">{user.initials}</i><b>{user.name}</b></span><span>{user.email}</span><span><button className="role-btn">{user.role}<ChevronDown size={13}/></button></span><span><i className={`status-dot ${user.status.toLowerCase()}`} />{user.status}</span><button><MoreHorizontal size={16}/></button></div>)}</div>
+              <div className="role-cards"><article><strong>System Administrator</strong><p>Full system configuration, users, permissions and technical operations.</p><span>3 users</span></article><article><strong>PR Administrator</strong><p>Manage PR media, collections, metadata and approved access.</p><span>5 users</span></article><article><strong>Media Contributor</strong><p>Upload and describe media for assigned university collections.</p><span>12 users</span></article></div>
+            </section>
+          ) : active === 'Analytics' ? (
+            <section className="prototype-page">
+              <div className="analytics-grid"><div className="panel analytics-chart"><div className="panel-head"><div><h2>Media uploads</h2><p>Files added by month</p></div><button>2026 <ChevronDown size={14}/></button></div><div className="bar-chart"><div><i style={{height:'42%'}}/><span>Jan</span></div><div><i style={{height:'55%'}}/><span>Feb</span></div><div><i style={{height:'48%'}}/><span>Mar</span></div><div><i style={{height:'68%'}}/><span>Apr</span></div><div><i style={{height:'62%'}}/><span>May</span></div><div><i style={{height:'78%'}}/><span>Jun</span></div><div><i style={{height:'72%'}}/><span>Jul</span></div><div><i style={{height:'86%'}}/><span>Aug</span></div><div><i style={{height:'76%'}}/><span>Sep</span></div><div><i style={{height:'91%'}}/><span>Oct</span></div><div><i style={{height:'84%'}}/><span>Nov</span></div><div><i style={{height:'95%'}}/><span>Dec</span></div></div></div><div className="panel type-breakdown"><h2>Media type distribution</h2><div className="donut"><span><strong>12.8k</strong><small>Total files</small></span></div><div className="legend"><p><i className="blue-dot"/>Photos <strong>68%</strong></p><p><i className="gold-dot"/>Videos <strong>19%</strong></p><p><i className="green-dot"/>Documents <strong>13%</strong></p></div></div></div>
+              <div className="bottom-grid"><section className="panel"><div className="panel-head"><div><h2>Top collections</h2><p>By media items</p></div></div>{collections.slice(0,4).map((c,i)=><div className="rank-row" key={c.name}><span>{i+1}</span><b>{c.name}</b><strong>{c.count.toLocaleString()}</strong></div>)}</section><section className="panel"><div className="panel-head"><div><h2>System adoption</h2><p>User activity this month</p></div></div><div className="adoption"><div><strong>28</strong><span>Active users</span></div><div><strong>146</strong><span>Uploads</span></div><div><strong>1,284</strong><span>Downloads</span></div></div></section></div>
+            </section>
+          ) : active === 'Backup' ? (
+            <section className="prototype-page">
+              <div className="backup-banner"><div className="backup-status"><ShieldCheck size={28}/></div><div><p>BACKUP STATUS</p><h2>All systems protected</h2><span>Last successful backup completed 12 minutes ago</span></div><button className="primary-btn"><HardDrive size={16}/> Run backup now</button></div>
+              <div className="backup-grid"><section className="panel"><h2>Storage destinations</h2><div className="destination"><div className="dest-icon"><HardDrive size={19}/></div><div><strong>MMU Primary Storage</strong><p>University data centre · 2.72 TB used</p></div><span className="healthy">Healthy</span></div><div className="destination"><div className="dest-icon gold-bg"><Archive size={19}/></div><div><strong>Independent Local Backup</strong><p>Separate backup unit · 2.68 TB synchronized</p></div><span className="healthy">Healthy</span></div><div className="destination"><div className="dest-icon blue-bg"><Cloud size={19}/></div><div><strong>Off-site Cloud Archive</strong><p>Encrypted replica · 2.71 TB synchronized</p></div><span className="healthy">Healthy</span></div></section><section className="panel"><h2>Recovery readiness</h2><div className="readiness"><span><b>Last restoration test</b>28 Nov 2026</span><strong>Passed</strong></div><div className="readiness"><span><b>Integrity verification</b>All files verified</span><strong>100%</strong></div><div className="readiness"><span><b>Recovery point objective</b>Daily backup</span><strong>24 hrs</strong></div><button className="secondary-btn full">Schedule restoration test</button></section></div>
+            </section>
+          ) : (
+            <section className="prototype-page">
+              <div className="settings-layout"><nav className="settings-nav"><button className="active">General</button><button>Security</button><button>Notifications</button><button>Metadata</button><button>Retention policy</button></nav><div className="panel settings-panel"><div className="panel-head"><div><h2>General settings</h2><p>Institutional archive configuration</p></div></div><label className="settings-field"><span>Institution name</span><input defaultValue="Mountains of the Moon University" /></label><label className="settings-field"><span>System name</span><input defaultValue="MMU MediaVault" /></label><label className="settings-field"><span>Default media category</span><select defaultValue="Public relations"><option>Public relations</option><option>Academic events</option><option>Administration</option></select></label><div className="setting-toggle"><div><strong>Automatic metadata extraction</strong><p>Read date, dimensions and file information during upload.</p></div><button className="switch on"><i/></button></div><div className="setting-toggle"><div><strong>Duplicate file detection</strong><p>Warn users before storing a file that already exists.</p></div><button className="switch on"><i/></button></div><div className="setting-toggle"><div><strong>Email backup alerts</strong><p>Notify administrators if a scheduled backup fails.</p></div><button className="switch"><i/></button></div><div className="settings-actions"><button className="cancel">Cancel</button><button className="primary-btn">Save changes</button></div></div></div>
             </section>
           )}
         </section>
