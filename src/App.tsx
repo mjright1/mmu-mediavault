@@ -1,4 +1,4 @@
-import { useMemo, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react'
 import {
   Archive, BarChart3, Bell, ChevronDown, ChevronRight, Cloud, Download,
   FileText, FolderOpen, Grid2X2, HardDrive, Home, Image, LayoutGrid,
@@ -73,6 +73,8 @@ function App() {
   const [loginOpen, setLoginOpen] = useState(false)
   const [addUserOpen, setAddUserOpen] = useState(false)
   const [newUser, setNewUser] = useState({ name: '', email: '', role: 'Media Contributor', photo: '' })
+  const [installPrompt, setInstallPrompt] = useState<any>(null)
+  const [installBanner, setInstallBanner] = useState(() => localStorage.getItem('mmu_install_dismissed') !== 'true' && localStorage.getItem('mmu_app_installed') !== 'true')
 
   const filtered = useMemo(() => {
     return media.filter((item) =>
@@ -156,6 +158,40 @@ function App() {
     printWindow.document.close()
     printWindow.focus()
     printWindow.print()
+  }
+
+  useEffect(() => {
+    const handleBeforeInstall = (event: Event) => {
+      event.preventDefault()
+      setInstallPrompt(event)
+    }
+    const handleInstalled = () => {
+      setInstallPrompt(null)
+      setInstallBanner(false)
+      localStorage.setItem('mmu_app_installed', 'true')
+    }
+    window.addEventListener('beforeinstallprompt', handleBeforeInstall)
+    window.addEventListener('appinstalled', handleInstalled)
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstall)
+      window.removeEventListener('appinstalled', handleInstalled)
+    }
+  }, [])
+
+  const installApp = async () => {
+    if (!installPrompt) {
+      setInstallBanner(true)
+      alert('Open this site in Chrome or Edge, then choose “Install app” from the browser menu.')
+      return
+    }
+    await installPrompt.prompt()
+    await installPrompt.userChoice
+    setInstallPrompt(null)
+  }
+
+  const dismissInstall = () => {
+    localStorage.setItem('mmu_install_dismissed', 'true')
+    setInstallBanner(false)
   }
 
   return (
@@ -371,6 +407,10 @@ function App() {
             <div className="modal-actions"><button className="cancel" onClick={() => setAddUserOpen(false)}>Cancel</button><button className="primary-btn" onClick={createUser}>Create account</button></div>
           </div>
         </div>
+      )}
+
+      {installBanner && (
+        <div className="install-banner"><div className="install-icon"><Download size={21}/></div><div className="install-content"><strong>Download MMU MediaVault</strong><p>Install the app for faster access and an app-like experience.</p></div><button className="primary-btn" onClick={installApp}>Install app</button><button className="install-close" onClick={dismissInstall} aria-label="Dismiss"><X size={17}/></button></div>
       )}
     </div>
   )
