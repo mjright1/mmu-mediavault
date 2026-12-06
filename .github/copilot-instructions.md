@@ -1,0 +1,3 @@
+- Build MMU MediaVault as a React + TypeScript + Vite application.
+- Keep it polished, responsive, and usable with local demo data.
+- Preserve the university institutional visual identity: blue, gold, and white.

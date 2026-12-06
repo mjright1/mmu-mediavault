@@ -1,0 +1,30 @@
+declare module 'lucide-react' {
+  export type IconProps = { size?: number | string; fill?: string; className?: string }
+  export const Archive: (props: IconProps) => JSX.Element
+  export const BarChart3: (props: IconProps) => JSX.Element
+  export const Bell: (props: IconProps) => JSX.Element
+  export const ChevronDown: (props: IconProps) => JSX.Element
+  export const ChevronRight: (props: IconProps) => JSX.Element
+  export const Cloud: (props: IconProps) => JSX.Element
+  export const Download: (props: IconProps) => JSX.Element
+  export const FileText: (props: IconProps) => JSX.Element
+  export const FolderOpen: (props: IconProps) => JSX.Element
+  export const Grid2X2: (props: IconProps) => JSX.Element
+  export const HardDrive: (props: IconProps) => JSX.Element
+  export const Home: (props: IconProps) => JSX.Element
+  export const Image: (props: IconProps) => JSX.Element
+  export const LayoutGrid: (props: IconProps) => JSX.Element
+  export const Menu: (props: IconProps) => JSX.Element
+  export const MoreHorizontal: (props: IconProps) => JSX.Element
+  export const Play: (props: IconProps) => JSX.Element
+  export const Plus: (props: IconProps) => JSX.Element
+  export const Search: (props: IconProps) => JSX.Element
+  export const Settings: (props: IconProps) => JSX.Element
+  export const ShieldCheck: (props: IconProps) => JSX.Element
+  export const SlidersHorizontal: (props: IconProps) => JSX.Element
+  export const Upload: (props: IconProps) => JSX.Element
+  export const UserRound: (props: IconProps) => JSX.Element
+  export const Users: (props: IconProps) => JSX.Element
+  export const Video: (props: IconProps) => JSX.Element
+  export const X: (props: IconProps) => JSX.Element
+}
